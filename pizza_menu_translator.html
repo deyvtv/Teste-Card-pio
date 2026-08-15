@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza Menu</title>
+    <style>
+        :root {
+            --primary: #E31837; /* Pizza Red */
+            --dark: #222;
+            --light: #f9f9f9;
+            --card-bg: #ffffff;
+            --text-gray: #666;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 3rem 1rem;
+            position: relative; /* Adicionado para posicionar o botão de idioma */
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .lang-selector {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 5px;
+            border-radius: 4px;
+        }
+
+        /* Esconde o logo do Google do widget para deixar mais limpo */
+        .goog-te-gadget {
+            color: transparent !important;
+        }
+        .goog-te-gadget .goog-te-combo {
+            color: var(--dark);
+            font-size: 1rem;
+            padding: 5px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 0.5rem;
+            margin-top: 3rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .pricing-banner {
+            display: flex;
+            justify-content: space-around;
+            background: var(--dark);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .price-col {
+            text-align: center;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .price-col .size {
+            font-weight: bold;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            color: var(--primary);
+        }
+
+        .price-col .details {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin: 0.5rem 0;
+        }
+
+        .price-col .cost {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--primary);
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+            text-transform: uppercase;
+        }
+
+        .card-desc {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        .flex-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .list-item {
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            flex: 1;
+            min-width: 250px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .item-name { font-weight: bold; }
+        .item-price { color: var(--primary); font-weight: bold; }
+
+        .my-box {
+            background: linear-gradient(135deg, var(--primary), #b3122b);
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-top: 3rem;
+            text-align: center;
+        }
+
+        .my-box h2 {
+            margin-top: 0;
+            font-size: 2.5rem;
+        }
+        
+        .my-box-content {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 1.5rem;
+            text-align: left;
+        }
+
+        .my-box-col {
+            background: rgba(255,255,255,0.1);
+            padding: 1.5rem;
+            border-radius: 8px;
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-info {
+            margin-top: 4rem;
+            padding: 2rem;
+            background: var(--dark);
+            color: white;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        .footer-info h3 {
+            color: var(--primary);
+            margin-top: 0;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .pricing-banner { flex-direction: column; }
+            .lang-selector { position: static; margin-top: 15px; display: inline-block; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <!-- Elemento onde o tradutor do Google vai aparecer -->
+    <div id="google_translate_element" class="lang-selector"></div>
+    
+    <h1>Menu Pizza</h1>
+    <div class="subtitle">INTERNATIONAL MENU</div>
+</header>
+
+<div class="container">
+
+    <!-- TRADITIONAL -->
+    <h2 class="section-title">Traditional</h2>
+    <div class="pricing-banner">
+        <div class="price-col">
+            <div class="size">Individual</div>
+            <div class="details">4 slices - 15 cm</div>
+            <div class="cost">R$ 39.90</div>
+        </div>
+        <div class="price-col">
+            <div class="size">Medium</div>
+            <div class="details">8 slices - 30 cm</div>
+            <div class="cost">R$ 95.90</div>
+        </div>
+        <div class="price-col">
+            <div class="size">Large</div>
+            <div class="details">8 slices - 35 cm</div>
+            <div class="cost">R$ 105.90</div>
+        </div>
+    </div>
+    <div class="grid">
+        <div class="card">
+            <h3 class="card-title">Calabrese</h3>
+            <p class="card-desc">Calabrese sausage, tomato sauce, red onions and mozzarella.</p>
+        </div>
+        <div class="card">
+            <h3 class="card-title">Chicken & Cream Cheese</h3>
+            <p class="card-desc">Seasoned chicken, cream cheese, creamy sauce and oregano.</p>
+        </div>
+        <div class="card">
+            <h3 class="card-title">Margherita</h3>
+            <p class="card-desc">Mozzarella, tomato sauce, tomato slices, basil leaves and oregano.</p>
+        </div>
+        <div class="card">
+            <h3 class="card-title">Mussarela</h3>
+            <p class="card-desc">Tomato sauce and mozzarella.</p>
+        </div>
+    </div>
+
+    <!-- CLASSICS -->
+    <h2 class="section-title">Classics</h2>
+    <div class="pricing-banner">
+        <div class="price-col">
+            <div class="size">Individual</div>
+            <div class="details">4 slices - 15 cm</div>
+            <div class="cost">R$ 41.90</div>
+        </div>
+        <div class="price-col">
+            <div class="size">Medium</div>
+            <div class="details">8 slices - 30 cm</div>
+            <div class="cost">R$ 100.90</div>
+        </div>
+        <div class="price-col">
+            <div class="size">Large</div>
+            <div class="details">8 slices - 35 cm</div>
+            <div class="cost">R$ 110.90</div>
+        </div>
+    </div>
+    <div class="grid">
+        <div class="card">
+            <h3 class="card-title">Calabrese & Cream Cheese</h3>
+            <p class="card-desc">Calabrese sausage, onions, tomato sauce, mozzarella and cream cheese.</p>
+        </div>
+        <div class="card">
+            <h3 class="card-title">Neapolitana</h3>
+            <p class="card-desc">Parmesan, mozzarella, tomato sauce, tomato slices, basil leaves and extra virgin olive oil.</p>
+        </div>
+        <div class="card">
+            <h3 class="card-title">Pepperoni</h3>
+            <p class="card-desc">Pepperoni, tomato sauce and mozzarella.</p>
+        </div>
+        <div class="card">
+            <h3 class="card-title">Pepperoni & Cream Cheese</h3>
+            <p class="card-desc">Pepperoni, tomato sauce, mozzarella and cream cheese.</p>
+        </div>
+        <div class="card">
+            <h3 class="card-title">Portuguese</h3>
+            <p class="card-desc">Mozzarella, ham, tomato sauce, red onions, green olives and cream cheese.</p>
+        </div>
+    </div>
+
+    <!-- EXCLUSIVE -->
+    <h2 class="section-title">Exclusive</h2>
+    <div class="pricing-banner">
+        <div class="price-col">
+            <div class="size">Individual</div>
+            <div class="details">4 slices - 15 cm</div>
+            <div class="cost">R$ 44.90</div>
+        </div>
+        <div class="price-col">
+            <div class="size">Medium</div>
+            <div class="details">8 slices - 30 cm</div>
+            <div class="cost">R$ 105.90</div>
+        </div>
+        <div class="price-col">
+            <div class="size">Large</div>
+            <div class="details">8 slices - 35 cm</div>
+            <div class="cost">R$ 115.90</div>
+        </div>
+    </div>
+    <div class="grid">
+        <div class="card">
+            <h3 class="card-title">Brazilian</h3>
+            <p class="card-desc">Mozzarella, pepperoni, tomato sauce, creamy sauce, red onions and green olives.</p>
+        </div>
+        <div class="card">
+            <h3 class="card-title">Corn & Bacon</h3>
+            <p class="card-desc">Mozzarella, corn, bacon, tomato sauce, red onions, green olives and cream cheese.</p>
+        </div>
+        <div class="card">
+            <h3 class="card-title">Country</h3>
+            <p class="card-desc">Mozzarella, seasoned chicken, tomato sauce, bacon and cream cheese.</p>
+        </div>
+        <div class="card">
+            <h3 class="card-title">Four Cheeses</h3>
+            <p class="card-desc">Mozzarella, provolone, tomato sauce, parmesan and cream cheese.</p>
+        </div>
+        <div class="card">
+            <h3 class="card-title">Supreme</h3>
+            <p class="card-desc">Pepperoni, onions, tomato sauce, bell peppers, champignon mushrooms, green olives and mozzarella.</p>
+        </div>
+        <div class="card">
+            <h3 class="card-title">Vegetarian</h3>
+            <p class="card-desc">Mozzarella, tomato sauce, tomato slices, mushrooms, bell peppers, green olives and red onions.</p>
+        </div>
+    </div>
+
+    <!-- STARTERS -->
+    <h2 class="section-title">Starters</h2>
+    <div class="flex-list">
+        <div class="list-item">
+            <div class="item-name">Breadsticks (Pepperoni)</div>
+            <div class="item-price">2 un: R$ 9.90 | 4 un: R$ 17.90</div>
+        </div>
+        <div class="list-item">
+            <div class="item-name">Breadsticks (Mozzarella)</div>
+            <div class="item-price">2 un: R$ 8.90 | 4 un: R$ 14.90</div>
+        </div>
+        <div class="list-item">
+            <div class="item-name">Hut Fries</div>
+            <div class="item-price">6 un: R$ 9.90 | 12 un: R$ 16.90</div>
+        </div>
+        <div class="list-item">
+            <div class="item-name">Calabrese Bread (1 un)</div>
+            <div class="item-price">R$ 14.90</div>
+        </div>
+    </div>
+
+    <!-- DESSERTS -->
+    <h2 class="section-title">Desserts</h2>
+    <div class="grid">
+        <div class="list-item"><span class="item-name">Breadstick + Nutella</span> <span class="item-price">R$ 22.90</span></div>
+        <div class="list-item"><span class="item-name">Hut Cup + Brigadeiro</span> <span class="item-price">R$ 8.90</span></div>
+        <div class="list-item"><span class="item-name">Slider - Brigadeiro</span> <span class="item-price">R$ 13.90</span></div>
+        <div class="list-item"><span class="item-name">Slider - Dulce de Leche</span> <span class="item-price">R$ 13.90</span></div>
+        <div class="list-item"><span class="item-name">Slider - Nutella</span> <span class="item-price">R$ 15.90</span></div>
+        <div class="list-item"><span class="item-name">Indiv. Pizza - Brigadeiro</span> <span class="item-price">R$ 30.90</span></div>
+        <div class="list-item"><span class="item-name">Indiv. Pizza - Dulce de Leche</span> <span class="item-price">R$ 30.90</span></div>
+        <div class="list-item"><span class="item-name">Indiv. Pizza - Nutella</span> <span class="item-price">R$ 34.90</span></div>
+        <div class="list-item"><span class="item-name">Med. Pizza - Brigadeiro</span> <span class="item-price">R$ 65.90</span></div>
+        <div class="list-item"><span class="item-name">Med. Pizza - Dulce de Leche</span> <span class="item-price">R$ 65.90</span></div>
+        <div class="list-item"><span class="item-name">Med. Pizza - Nutella</span> <span class="item-price">R$ 70.90</span></div>
+    </div>
+
+    <!-- DRINKS -->
+    <h2 class="section-title">Drinks</h2>
+    <div class="flex-list">
+        <div class="list-item"><span class="item-name">Mineral Water</span> <span class="item-price">R$ 8.90</span></div>
+        <div class="list-item"><span class="item-name">Soda Can</span> <span class="item-price">R$ 14.90</span></div>
+        <div class="list-item"><span class="item-name">Soda Cup</span> <span class="item-price">R$ 14.90</span></div>
+        <div class="list-item"><span class="item-name">Iced Tea</span> <span class="item-price">R$ 14.90</span></div>
+        <div class="list-item"><span class="item-name">Juice Can</span> <span class="item-price">R$ 14.90</span></div>
+    </div>
+
+    <!-- MY BOX -->
+    <div class="my-box">
+        <h2>MY BOX</h2>
+        <p style="font-size: 1.2rem;">Starting from <strong>R$ 56.90</strong></p>
+        <p>Individual Pizza - 4 slices / 15 cm</p>
+        
+        <div class="my-box-content">
+            <div class="my-box-col">
+                <h3>1. Choose Your Pizza</h3>
+                <p>Chicken and Creamy Cheese</p>
+                <p>Margherita</p>
+                <p>Pepperoni</p>
+            </div>
+            <div class="my-box-col">
+                <h3>2. Accompaniment (+ R$ 4.00)</h3>
+                <p>• Breadstick with Mozzarella (2 units)</p>
+                <p>• Hut Fries (6 units)</p>
+                <p>• Hut Cup Brigadeiro</p>
+                <p><em>* Pepperoni Breadstick: + R$ 1.00</em></p>
+            </div>
+            <div class="my-box-col">
+                <h3>3. Drink</h3>
+                <p>Choose from Water, Soda or Juice.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER INFO -->
+    <div class="footer-info">
+        <div style="display: flex; flex-wrap: wrap; gap: 2rem;">
+            <div style="flex: 1; min-width: 250px;">
+                <h3>DOUGH TYPES</h3>
+                <p><strong>ORIGINAL PAN</strong> - Fluffy and handmade dough.</p>
+                
+                <h3 style="margin-top: 1.5rem;">EXTRA INGREDIENTS</h3>
+                <p>Individual: R$ 5.90 | Medium: R$ 8.90 | Large: R$ 9.90</p>
+            </div>
+            <div style="flex: 1; min-width: 250px;">
+                <h3>ALLERGENS</h3>
+                <p>Contains gluten and may contain: crustaceans, eggs, fish, peanuts, soybeans, milk, nuts, celery, mustard, sesame and sulfites. Contains lactose.</p>
+                
+                <h3 style="margin-top: 1.5rem;">LEGEND</h3>
+                <p>Vegetarian | Spicy | Contains Gluten | Contains Lactose | Contains Nuts | Contains Eggs</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Script do Google Tradutor -->
+<script type="text/javascript">
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement({pageLanguage: 'en'}, 'google_translate_element');
+}
+</script>
+<script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+</body>
+</html>
